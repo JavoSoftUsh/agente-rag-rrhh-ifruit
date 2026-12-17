@@ -1,0 +1,191 @@
+{
+  "name": "01_Ifruit_Ingesta_Rag",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b9b6e1f5-6eae-414e-bc9e-5f5c93a1c31a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Genera los 16 documentos atomicos de requisitos por puesto para indexar en Supabase RAG\nconst perfiles = [\n  {\n    puesto: \"Manufactura Directa\",\n    area: \"Produccion\",\n    escaso: false,\n    texto: \"PUESTO: Manufactura Directa (Operario de Ensamblaje, SMT, Soldadura, Empaque). ESCASO: No. ESTUDIOS: Secundario completo excluyente, deseable tecnico electronico. HABILIDADES: Destreza manual fina, lectura de SOP, normas ESD, herramientas neumaticas, escaner de trazabilidad. EXPERIENCIA: 0 a 1 anio en produccion continua. DISPONIBILIDAD: Turnos rotativos y agudeza visual SMD.\"\n  },\n  {\n    puesto: \"Control de Calidad\",\n    area: \"Calidad\",\n    escaso: false,\n    texto: \"PUESTO: Control de Calidad (Inspector / Analista). ESCASO: No. ESTUDIOS: Tecnico electronico/industrial o estudiante de Ingenieria. HABILIDADES: Metrologia, ISO 9001, muestreo AQL, SPC, norma IPC-A-610, multimetro y microscopio optico. EXPERIENCIA: Minimo 1 anio en auditoria o aseguramiento de calidad.\"\n  },\n  {\n    puesto: \"Supervisor de Linea\",\n    area: \"Produccion\",\n    escaso: false,\n    texto: \"PUESTO: Supervisor de Linea de Produccion. ESCASO: No. ESTUDIOS: Tecnico Superior o estudiante avanzado de Ingenieria Industrial/Electronica. HABILIDADES: Balanceo de lineas, OEE, Lean Manufacturing (5S, Kaizen), gestion de turnos, seguridad e higiene. EXPERIENCIA: Minimo 2 anios liderando equipos de 15 a 40 operarios.\"\n  },\n  {\n    puesto: \"Jefe de Produccion\",\n    area: \"Produccion\",\n    escaso: true,\n    texto: \"PUESTO: Jefe de Produccion. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Ingeniero Industrial, Electronico o Mecanico graduado. HABILIDADES: MRP/ERP SAP, KPIs yield/scrap/lead time, Six Sigma Green/Black Belt, liderazgo de supervisores. EXPERIENCIA: Minimo 5 anios en jefaturas industriales.\"\n  },\n  {\n    puesto: \"Ingenieria de Metodos\",\n    area: \"Ingenieria\",\n    escaso: true,\n    texto: \"PUESTO: Ingenieria de Metodos y Procesos. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Ingeniero Industrial o Electronico graduado. HABILIDADES: Estudio de tiempos MTM, layouts, SMED, PFMEA, programacion de lineas SMT Pick & Place, AutoCAD/SolidWorks. EXPERIENCIA: Minimo 2 anios en procesos electronicos.\"\n  },\n  {\n    puesto: \"Ingenieria de Testing\",\n    area: \"Ingenieria\",\n    escaso: true,\n    texto: \"PUESTO: Ingenieria de Testing y Validacion. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Ingeniero Electronico, Telecomunicaciones o Sistemas. HABILIDADES: Pruebas automatizadas ATE, radiofrecuencia 4G/5G/Wi-Fi/Bluetooth, Python, LabVIEW, C++, osciloscopio, analizador de espectro, diagnostico PCB ICT/FCT. EXPERIENCIA: Minimo 2 anios en bancos de prueba.\"\n  },\n  {\n    puesto: \"Programacion / IA\",\n    area: \"Sistemas e IA\",\n    escaso: true,\n    texto: \"PUESTO: Especialista en Programacion e Inteligencia Artificial. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Licenciado o Ingeniero en Ciencias de la Computacion, Sistemas o Ciencia de Datos. HABILIDADES: Python, SQL, vision por computadora AOI, modelos LLM/RAG, APIs REST, n8n, Docker, ML pipelines. EXPERIENCIA: Minimo 2 anios en desarrollo productivo o IA.\"\n  },\n  {\n    puesto: \"Mantenimiento Industrial\",\n    area: \"Mantenimiento\",\n    escaso: false,\n    texto: \"PUESTO: Mantenimiento Industrial. ESCASO: No. ESTUDIOS: Tecnico Electromecanico o Electronico. HABILIDADES: Mantenimiento preventivo y correctivo, PLC Siemens/Allen-Bradley, neumatica, electricidad industrial trifasica, lectura de planos electricos. EXPERIENCIA: Minimo 2 anios en planta industrial.\"\n  },\n  {\n    puesto: \"RRHH y Administracion\",\n    area: \"RRHH\",\n    escaso: false,\n    texto: \"PUESTO: Recursos Humanos y Administracion. ESCASO: No. ESTUDIOS: Lic. RRHH, Administracion, Contador Publico o estudiante avanzado. HABILIDADES: Liquidacion de sueldos, legislacion laboral, reclutamiento, Excel avanzado, ERP, gestion de legajos. EXPERIENCIA: Minimo 1 a 2 anios en empresas de mas de 100 empleados.\"\n  },\n  {\n    puesto: \"Cocina - Chef\",\n    area: \"Comedor\",\n    escaso: true,\n    texto: \"PUESTO: Chef de Comedor Industrial. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Titulo de Chef Profesional / Gastronomia y curso de manipulacion de alimentos vigente. HABILIDADES: Planificacion de menus masivos (+200 raciones/turno), normas BPM y HACCP, control de stock y bromatologia. EXPERIENCIA: Minimo 3 anios en comedores industriales u hoteleria.\"\n  },\n  {\n    puesto: \"Cocina - Ayudante\",\n    area: \"Comedor\",\n    escaso: false,\n    texto: \"PUESTO: Ayudante de Cocina. ESCASO: No. ESTUDIOS: Secundario y curso de manipulacion de alimentos vigente. HABILIDADES: Asistencia en cocina masiva, normas BPM, higiene de utensilios y linea de despacho. EXPERIENCIA: Minimo 1 anio en cocina.\"\n  },\n  {\n    puesto: \"Vigilancia\",\n    area: \"Seguridad\",\n    escaso: false,\n    texto: \"PUESTO: Vigilancia y Seguridad Patrimonial. ESCASO: No. ESTUDIOS: Secundario completo, sin antecedentes penales, deseable habilitacion de seguridad privada. HABILIDADES: Control de accesos de personal y mercaderia de alto valor, monitoreo CCTV, evacuacion y control de incendios. EXPERIENCIA: Minimo 1 anio.\"\n  },\n  {\n    puesto: \"Limpieza y Maestranza\",\n    area: \"Servicios\",\n    escaso: false,\n    texto: \"PUESTO: Limpieza y Maestranza. ESCASO: No. ESTUDIOS: Primario completo. HABILIDADES: Uso seguro de quimicos industriales, limpieza de areas limpias ESD, gestion de residuos patogenicos y reciclables. EXPERIENCIA: Minimo 6 meses.\"\n  },\n  {\n    puesto: \"Medicina\",\n    area: \"Consultorio Medico\",\n    escaso: true,\n    texto: \"PUESTO: Medico Laboral. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Titulo de Medico con matricula habilitante y especialidad en Medicina del Trabajo. HABILIDADES: Urgencias fabriles, accidentes ART, examenes preocupacionales, control de ausentismo, ergonomia. EXPERIENCIA: Minimo 2 anios.\"\n  },\n  {\n    puesto: \"Enfermeria\",\n    area: \"Consultorio Medico\",\n    escaso: false,\n    texto: \"PUESTO: Enfermero Laboral. ESCASO: No. ESTUDIOS: Licenciatura o Tecnicatura en Enfermeria con matricula vigente. HABILIDADES: Primeros auxilios, curaciones, control de signos vitales, asistencia a medico laboral y registro ART. EXPERIENCIA: Minimo 1 a 2 anios.\"\n  },\n  {\n    puesto: \"Gerencia y Direccion Industrial\",\n    area: \"Direccion\",\n    escaso: true,\n    texto: \"PUESTO: Gerencia (Operaciones/Calidad/RRHH) y Direccion Industrial. ESCASO: Si (ALERTA INMEDIATA A RRHH). ESTUDIOS: Ingenieria o Licenciatura afin + MBA/Posgrado. HABILIDADES: P&L, presupuestos CAPEX/OPEX, planificacion estrategica, ingles B2/C1, liderazgo ejecutivo. EXPERIENCIA: 7+ anios en Gerencia y 10+ anios en Direccion Industrial.\"\n  }\n];\n\nreturn perfiles.map(p => ({\n  json: {\n    texto: p.texto,\n    puesto: p.puesto,\n    area: p.area,\n    escaso: p.escaso\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "02bb87ad-3bb2-4216-a3cb-e44c08c907d7",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "modelName": "=models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        416,
+        208
+      ],
+      "id": "504fd0a3-eceb-414d-b61e-c931fa779445",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "FlggeP8QM1lBmlXp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "puesto",
+                "value": "={{ $json.puesto }}"
+              },
+              {
+                "name": "area",
+                "value": "={{ $json.area }}"
+              },
+              {
+                "name": "escaso",
+                "value": "={{ $json.escaso }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        576,
+        224
+      ],
+      "id": "0dd11b11-1730-4e31-b57e-f21b7812c7d6",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        672,
+        432
+      ],
+      "id": "2539baaa-66fc-4123-a40a-82fd60762e1d",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        16
+      ],
+      "id": "baff8e06-3413-4496-9203-a53eb8686992",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "CqDAWalaT2kCVSPs",
+          "name": "Supabase Ifruit RAG"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e2cac01f-deb0-45d0-b8bb-f8f3914a2039",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "40794d712ab5ce29c9be0c3c37802914272e5444c3cb9f9132b22a6878d27fa0"
+  },
+  "nodeGroups": [],
+  "id": "Eqt0zVrOc7bo0JgK",
+  "tags": []
+}

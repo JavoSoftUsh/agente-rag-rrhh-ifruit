@@ -1,0 +1,1966 @@
+{
+  "name": "02_Ifruit_Agente_RRHH",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Zona A - Entradas Omnicanal\n",
+        "height": 704,
+        "width": 704
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -224
+      ],
+      "id": "7202c52a-1af5-44ec-8dab-3703166cd3af",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Zona B - Normalización y Pseudonimizacion PII\n",
+        "height": 448,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        544,
+        -96
+      ],
+      "id": "0dea8d50-4354-4882-8c69-35a473cbd1e5",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Postulacion Laboral - Ifruit Smartphones",
+        "formDescription": "Completa tus datos personales y cuestionario técnico de compatibilidad",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Apellido",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Fecha de Nacimiento",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Nacionalidad",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Domicilio",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Estado Civil e Hijos"
+            },
+            {
+              "fieldLabel": "Condiciones de Salud"
+            },
+            {
+              "fieldLabel": "Nivel de Estudios",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Primario"
+                  },
+                  {
+                    "option": "Secundario"
+                  },
+                  {
+                    "option": "Tecnico"
+                  },
+                  {
+                    "option": "Terciario"
+                  },
+                  {
+                    "option": "Universitario"
+                  },
+                  {
+                    "option": "Posgrado"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Titulo y Certificaciones (P1-P8)",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Experiencia Laboral y Liderazgo (P9-P14)",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Resolucion de Problemas y Criterio (P15-P19)",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Disponibilidad y Anhelos (P20-P25)",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        80
+      ],
+      "id": "33e7243b-5310-4fcf-a0d9-40fc28b96fb3",
+      "name": "Form Trigger - Web Ifruit",
+      "webhookId": "09c9201c-e667-411f-ad79-b6c2579d6f27"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hola! Soy el asistente de postulaciones de Ifruit (simulador WhatsApp). Enviame en un mensaje tu Nombre, Apellido, Email, Estudios, Experiencia y el area de la planta en la que te gustaria trabajar.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        272
+      ],
+      "id": "76dbaf42-ec08-44ad-b4fb-07d10463d9f5",
+      "name": "Chat Trigger - Simulador WhatsApp",
+      "webhookId": "03480fb8-e95d-4dea-99c6-f95f0572d7ba"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "subject:(\"IFRUIT-POSTULACION\" OR \"IFRUIT-TERNA\" OR \"IFRUIT-ALTA\") -subject:\"Ifruit RRHH\" -subject:\"ALERTA\" -subject:\"HITL\""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -112
+      ],
+      "id": "0b699294-3b51-44ce-b4d2-38d248640fdf",
+      "name": "Gmail Ifruit",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "abb89c9c-5d6f-45d2-9b48-535b7702cd00",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "[IFRUIT-POSTULACION]",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        16,
+        -112
+      ],
+      "id": "504b8e78-6ba9-4daa-9701-da5b26dc96a4",
+      "name": "If - Es Postulante Externo"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.from.value[0].address }}",
+        "subject": "Ifruit RRHH - Completa tu cuestionario de postulación",
+        "emailType": "text",
+        "message": "Hola, recibimos tu correo en Ifruit. Para evaluar tu postulacion, por favor completa el cuestionario oficial en el siguiente enlace: https://tu-instancia.app.n8n.cloud/form/tu-webhook-id",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -176
+      ],
+      "id": "607fcdcb-c792-407f-ba98-0ca482a7dfae",
+      "name": "Gmail - Enviar Link Formulario",
+      "webhookId": "e023a430-8554-4d99-81b8-10302d472ff4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normaliza los 3 canales de entrada y excluye atributos sensibles (estado civil, hijos y salud) antes del LLM\nconst item = $input.first().json;\n\n// 1. Origen: Gmail Trigger (correos internos [IFRUIT-TERNA] o [IFRUIT-ALTA])\nif (item.subject && item.from) {\n  const remitente = item.from.value ? item.from.value[0].address : item.from;\n  return [{\n    json: {\n      tipo_evento: \"CORREO_SECTOR\",\n      canal_origen: \"Gmail\",\n      remitente: remitente,\n      asunto: item.subject,\n      datos_personales_crudos: {},\n      prompt_sanitizado: `EVENTO: CORREO_SECTOR\\nRemitente: ${remitente}\\nAsunto: ${item.subject}\\nMensaje: ${item.text || item.snippet || \"\"}`\n    }\n  }];\n}\n\n// 2. Origen: Chat Trigger (Simulador WhatsApp)\nif (item.chatInput !== undefined) {\n  return [{\n    json: {\n      tipo_evento: \"NUEVO_POSTULANTE\",\n      canal_origen: \"WhatsApp\",\n      remitente: \"whatsapp@simulado.ifruit\",\n      asunto: \"Postulacion via Chat WhatsApp\",\n      datos_personales_crudos: {\n        nombre: \"\",\n        apellido: \"\",\n        fecha_nac: \"\",\n        nacionalidad: \"Argentina\",\n        domicilio: \"\",\n        email: \"\",\n        nivel_estudios: \"\"\n      },\n      prompt_sanitizado: `EVENTO: NUEVO_POSTULANTE (WhatsApp)\\nMensaje del postulante:\\n${item.chatInput}`\n    }\n  }];\n}\n\n// 3. Origen: Form Trigger (Web) - Excluye Estado Civil, Hijos y Condiciones de Salud del prompt LLM\nconst perfilSanitizado = {\n  nombre: item[\"Nombre\"] || \"\",\n  apellido: item[\"Apellido\"] || \"\",\n  email: item[\"Email\"] || \"\",\n  nivel_estudios: item[\"Nivel de Estudios\"] || \"\",\n  titulo_certificaciones: item[\"Titulo y Certificaciones (P1-P8)\"] || \"\",\n  experiencia_liderazgo: item[\"Experiencia Laboral y Liderazgo (P9-P14)\"] || \"\",\n  criterio_problemas: item[\"Resolucion de Problemas y Criterio (P15-P19)\"] || \"\",\n  disponibilidad_anhelos: item[\"Disponibilidad y Anhelos (P20-P25)\"] || \"\"\n};\n\nreturn [{\n  json: {\n    tipo_evento: \"NUEVO_POSTULANTE\",\n    canal_origen: \"Web\",\n    remitente: item[\"Email\"] || \"\",\n    asunto: \"Postulacion via Formulario Web\",\n    datos_personales_crudos: {\n      nombre: item[\"Nombre\"] || \"\",\n      apellido: item[\"Apellido\"] || \"\",\n      fecha_nac: item[\"Fecha de Nacimiento\"] || \"\",\n      nacionalidad: item[\"Nacionalidad\"] || \"Argentina\",\n      domicilio: item[\"Domicilio\"] || \"\",\n      email: item[\"Email\"] || \"\",\n      nivel_estudios: item[\"Nivel de Estudios\"] || \"\"\n    },\n    prompt_sanitizado: `EVENTO: NUEVO_POSTULANTE (Web)\\nPerfil tecnico sanitizado:\\n${JSON.stringify(perfilSanitizado, null, 2)}`\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        80
+      ],
+      "id": "2b564f40-6f47-46af-af49-2d813bb73f83",
+      "name": "Normalizar y Pseudonimizar PII"
+    },
+    {
+      "parameters": {
+        "content": "Zona C - Agente IA y Herramientas RAG",
+        "height": 848,
+        "width": 640
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        992,
+        -96
+      ],
+      "id": "f1f02a99-e301-460c-a669-f7c92bd1ee16",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt_sanitizado }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres el Agente Autonomo de Gestion de Talento de Ifruit, una empresa electronica fabricante de smartphones con 208 empleados. Asistes al area de Recursos Humanos y a las jefaturas de sector dentro de n8n.\n\n# TONO Y REGLAS DE VERACIDAD\n- Profesional, objetivo y claro en espanol.\n- Nunca inventes candidatos, correos, legajos ni requisitos que no figuren en las herramientas consultadas.\n\n# HERRAMIENTAS OBLIGATORIAS\n1. rag_requisitos_puestos: Consulta los requisitos tecnicos y si el puesto es escaso en la base vectorial de Supabase. Usala SIEMPRE antes de clasificar un postulante o armar una terna.\n2. consultar_postulantes_sheets: Lee los postulantes activos en Google Sheets (Postulantes_Ifruit). Usala siempre al armar ternas o verificar un alta de empleado.\n\n# ACCIONES PERMITIDAS (elegir exactamente una en el campo \"accion\")\n1. CLASIFICAR_POSTULANTE: Cuando el evento es NUEVO_POSTULANTE (Web o WhatsApp).\n   - Consulta rag_requisitos_puestos y asigna puesto_objetivo, puesto_secundario, titulo_especialidad, exp_anios (numero) y puntaje_compatibilidad (0 a 100).\n   - Extrae nombre, apellido, email_postulante y nivel_estudios si vienen en texto libre (WhatsApp).\n   - Marca es_perfil_escaso = true UNICAMENTE para: Ingenieria de Metodos, Ingenieria de Testing, Programacion / IA, Medicina, Cocina - Chef, Jefe de Produccion, Gerencia o Direccion Industrial.\n   - Nunca uses edad, estado civil, hijos ni salud como criterio de evaluacion.\n\n2. ARMAR_TERNA: Cuando un correo con asunto [IFRUIT-TERNA] pide candidatos para un puesto.\n   - Consulta rag_requisitos_puestos y consultar_postulantes_sheets.\n   - Selecciona hasta los 5 mejores postulantes con estado \"Activo\" y redacta una tabla HTML clara en cuerpo_correo_html.\n   - Si encuentras menos de 3 candidatos aptos, marca alerta_escasez_stock = true y propone en sugerencia_campana una pauta segmentada en redes.\n\n3. INCORPORAR_EMPLEADO: Cuando un correo con asunto [IFRUIT-ALTA] confirma la contratacion de un postulante entrevistado.\n   - Verifica en consultar_postulantes_sheets que el candidato exista y extrae su id_postulante_incorporar exacto, nombre, apellido, email_postulante y puesto_objetivo.\n   - Si el candidato no existe en la hoja, cambia accion a SOLICITAR_ACLARACION y fija confianza en 0.5.\n\n4. SOLICITAR_ACLARACION: Si el pedido es ambiguo, falta indicar el puesto, el puesto no existe en Ifruit o el candidato a incorporar no figura en la base (fija confianza <= 0.6).\n\n5. FUERA_DE_ALCANCE: Si el mensaje no corresponde a reclutamiento, seleccion o altas de personal (fija confianza <= 0.5).\n\n# SALIDA\nResponde exclusivamente respetando el esquema JSON del Structured Output Parser."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1216,
+        48
+      ],
+      "id": "02cee4ad-3157-40bc-9811-042689e36944",
+      "name": "AI Agent - Gestor Talento Ifruit",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1056,
+        240
+      ],
+      "id": "71160bc3-9613-406d-8fbc-641b92fa7303",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "FlggeP8QM1lBmlXp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Busca requisitos tecnicos, estudios, experiencia y bandera de escasez de los 16 puestos de Ifruit.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        1120,
+        400
+      ],
+      "id": "aa74b089-2c4a-4599-b287-f6ad745911e8",
+      "name": "rag_requisitos_puestos",
+      "credentials": {
+        "supabaseApi": {
+          "id": "CqDAWalaT2kCVSPs",
+          "name": "Supabase Ifruit RAG"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "=models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        592
+      ],
+      "id": "42b24539-2fab-4b23-8864-8a5d15089fb2",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "FlggeP8QM1lBmlXp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lee el listado completo de postulantes registrados y su estado en la hoja Postulantes_Ifruit",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Postulantes_Ifruit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        544
+      ],
+      "id": "4c0c886c-8941-4841-9b6e-10c0860f5f11",
+      "name": "consultar_postulantes_sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"accion\": \"CLASIFICAR_POSTULANTE\",\n  \"confianza\": 0.95,\n  \"nombre\": \"Andres\",\n  \"apellido\": \"Lombardi\",\n  \"email_postulante\": \"andres.lombardi@mailfict.com\",\n  \"nivel_estudios\": \"Universitario\",\n  \"titulo_especialidad\": \"Ing. Telecomunicaciones RF/ATE\",\n  \"exp_anios\": 7,\n  \"puesto_objetivo\": \"Ingenieria de Testing\",\n  \"puesto_secundario\": \"Control de Calidad\",\n  \"puntaje_compatibilidad\": 96,\n  \"es_perfil_escaso\": true,\n  \"alerta_escasez_stock\": false,\n  \"sugerencia_campana\": \"\",\n  \"id_postulante_incorporar\": \"P059\",\n  \"asunto_correo\": \"Ifruit RRHH - Terna de candidatos solicitada\",\n  \"cuerpo_correo_html\": \"<p>Detalle del analisis o tabla de candidatos seleccionados.</p>\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1488,
+        384
+      ],
+      "id": "6a1a5c48-2e6d-430c-aace-f8e1d64d41aa",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "content": "Zona D - Validación Determinista y Salidas\n",
+        "height": 960,
+        "width": 1344
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1712,
+        -288
+      ],
+      "id": "2ab3381f-8f74-4ec0-93f8-232a13b0bbf5",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0e721327-66c9-4262-b9cc-709baac2a2e8",
+              "leftValue": "={{ $json.output.confianza }}",
+              "rightValue": 0.7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1568,
+        48
+      ],
+      "id": "141996a0-9e27-4ffd-8148-5715a92205a1",
+      "name": "If - Validar Confianza"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 186981718,
+          "mode": "list",
+          "cachedResultName": "Audit_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=186981718"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha_hora": "={{ $now }}",
+            "tipo_evento": "HITL_REVISION",
+            "accion": "={{ $json.output.accion }}",
+            "detalle": "={{ $json.output.asunto_correo }}",
+            "estado": "Derivado"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha_hora",
+              "displayName": "fecha_hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_evento",
+              "displayName": "tipo_evento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "accion",
+              "displayName": "accion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        448
+      ],
+      "id": "6948f891-22d4-496f-88a0-573746c30b91",
+      "name": "Sheets - Registrar Audit HITL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rrhh@ifruit-ejemplo.com",
+        "subject": "Ifruit HITL - Revision Humana Requerida",
+        "message": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.cuerpo_correo_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2208,
+        448
+      ],
+      "id": "1b7cb123-d401-4b03-9074-061614bccfee",
+      "name": "Gmail - Alerta Revision Humana",
+      "webhookId": "162bf2c7-fac0-47a0-9bd5-208e93eb778e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.accion }}",
+                    "rightValue": "CLASIFICAR_POSTULANTE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "03a6ab80-5436-423e-9f03-73dc8d013a4a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CLASIFICAR_POSTULANTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "51b85bd2-1c0e-4863-8b69-bbacf29de9c5",
+                    "leftValue": "={{ $json.output.accion }}",
+                    "rightValue": "ARMAR_TERNA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ARMAR_TERNA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "434c3cc0-0ebc-4265-b019-bd87b64fb815",
+                    "leftValue": "={{ $json.output.accion }}",
+                    "rightValue": "INCORPORAR_EMPLEADO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "INCORPORAR_EMPLEADO"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1856,
+        64
+      ],
+      "id": "18bf4963-357d-40b4-96f2-bd5371f0314e",
+      "name": "Switch - Enrutar Accion"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Postulantes_Ifruit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_postulante": "={{ 'P' + Math.floor(100 + Math.random() * 900) }}",
+            "nombre": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.nombre || $json.output.nombre }}",
+            "apellido": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.apellido || $json.output.apellido }}",
+            "fecha_nac": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.fecha_nac || '' }}",
+            "nacionalidad": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.nacionalidad || 'Argentina' }}",
+            "domicilio": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.domicilio || '' }}",
+            "email": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.email || $json.output.email_postulante }}",
+            "canal_origen": "={{ $('Normalizar y Pseudonimizar PII').item.json.canal_origen }}",
+            "nivel_estudios": "={{ $('Normalizar y Pseudonimizar PII').item.json.datos_personales_crudos.nivel_estudios || $json.output.nivel_estudios }}",
+            "titulo_especialidad": "={{ $json.output.titulo_especialidad }}",
+            "puesto_compatible": "={{ $json.output.puesto_objetivo }}",
+            "exp_anios": "={{ $json.output.exp_anios }}",
+            "puntaje_ia": "={{ $json.output.puntaje_compatibilidad }}",
+            "perfil_escaso": "={{ $json.output.es_perfil_escaso }}",
+            "estado": "Activo"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_postulante",
+              "displayName": "id_postulante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "apellido",
+              "displayName": "apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_nac",
+              "displayName": "fecha_nac",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nacionalidad",
+              "displayName": "nacionalidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domicilio",
+              "displayName": "domicilio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canal_origen",
+              "displayName": "canal_origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nivel_estudios",
+              "displayName": "nivel_estudios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titulo_especialidad",
+              "displayName": "titulo_especialidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "exp_anios",
+              "displayName": "exp_anios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "puesto_compatible",
+              "displayName": "puesto_compatible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "puntaje_ia",
+              "displayName": "puntaje_ia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "perfil_escaso",
+              "displayName": "perfil_escaso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2064,
+        -256
+      ],
+      "id": "35c4505e-c654-4d46-b182-a741b00b4999",
+      "name": "Sheets - Guardar Postulante",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9b24fd64-c586-4fcb-b6a1-51a7b6ea753b",
+              "leftValue": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.es_perfil_escaso }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2320,
+        -256
+      ],
+      "id": "4187d94f-bda7-4849-b77e-a8b903b5e7c1",
+      "name": "If - Es Perfil Escaso"
+    },
+    {
+      "parameters": {
+        "sendTo": "rrhh@ifruit-ejemplo.com",
+        "subject": "=ALERTA PERFIL ESCASO IFRUIT: {{ $('AI Agent - Gestor Talento Ifruit').item.json.output.puesto_objetivo }}",
+        "message": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.cuerpo_correo_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2608,
+        -272
+      ],
+      "id": "8e5e9613-71a2-49a4-97cd-bc7266a938e2",
+      "name": "Gmail - Alerta Perfil Escaso",
+      "webhookId": "9353a000-dc56-4fef-8c64-124f21b02404",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2058746924,
+          "mode": "list",
+          "cachedResultName": "Nomina_Ifruit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=2058746924"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "legajo": "={{ 'E' + Math.floor(209 + Math.random() * 700) }}",
+            "nombre": "={{ $json.output.nombre }}",
+            "apellido": "={{ $json.output.apellido }}",
+            "email_interno": "={{ $json.output.email_postulante }}",
+            "sector": "={{ $json.output.puesto_objetivo }}",
+            "puesto": "={{ $json.output.puesto_objetivo }}",
+            "turno": "Central"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "legajo",
+              "displayName": "legajo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "apellido",
+              "displayName": "apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email_interno",
+              "displayName": "email_interno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sector",
+              "displayName": "sector",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "puesto",
+              "displayName": "puesto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "turno",
+              "displayName": "turno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        192
+      ],
+      "id": "006b1799-a054-4a2b-afab-7163a72e6083",
+      "name": "Sheets - Alta en Nomina",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalizar y Pseudonimizar PII').item.json.remitente }}",
+        "subject": "={{ $json.output.asunto_correo }}",
+        "message": "={{ $json.output.cuerpo_correo_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2288,
+        -96
+      ],
+      "id": "a137544c-6cda-4631-a32f-254afc71fca6",
+      "name": "Gmail - Enviar Terna Sector",
+      "webhookId": "303d7f73-c326-4728-9b4a-304040858c52",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Postulantes_Ifruit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_postulante": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.id_postulante_incorporar }}",
+            "estado": "Incorporado"
+          },
+          "matchingColumns": [
+            "id_postulante"
+          ],
+          "schema": [
+            {
+              "id": "id_postulante",
+              "displayName": "id_postulante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "apellido",
+              "displayName": "apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "fecha_nac",
+              "displayName": "fecha_nac",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nacionalidad",
+              "displayName": "nacionalidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "domicilio",
+              "displayName": "domicilio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "canal_origen",
+              "displayName": "canal_origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nivel_estudios",
+              "displayName": "nivel_estudios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "titulo_especialidad",
+              "displayName": "titulo_especialidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "exp_anios",
+              "displayName": "exp_anios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "puesto_compatible",
+              "displayName": "puesto_compatible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "puntaje_ia",
+              "displayName": "puntaje_ia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "perfil_escaso",
+              "displayName": "perfil_escaso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2416,
+        192
+      ],
+      "id": "6bdfdde2-9dd6-4fa9-9892-29ab56c03e16",
+      "name": "Sheets - Marcar Incorporado",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalizar y Pseudonimizar PII').item.json.remitente }}",
+        "subject": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.asunto_correo }}",
+        "message": "={{ $('AI Agent - Gestor Talento Ifruit').item.json.output.cuerpo_correo_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        192
+      ],
+      "id": "85fd81e3-0e47-4b2f-b329-e47ee5ffdedf",
+      "name": "Gmail - Confirmar Alta",
+      "webhookId": "d38c0678-05e5-4cec-bd82-bcc0dbeb0932",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ea8814c-9d2c-4e2e-9103-c793a8783f41",
+              "name": "text",
+              "value": "Gracias por postularte a Ifruit! Recibimos tu perfil correctamente y nuestro equipo de RRHH ya lo registro en la base de datos.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2832,
+        -272
+      ],
+      "id": "93a61a26-f734-4312-92ad-98ff4f752192",
+      "name": "Responder Chat - Escaso"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edbf21f9-14d1-4cd1-8cf9-fd18143314a4",
+              "name": "text",
+              "value": "Gracias por postularte a Ifruit! Recibimos tu perfil correctamente y nuestro equipo de RRHH ya lo registro en la base de datos.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2624,
+        -80
+      ],
+      "id": "0a93360d-c5f6-44a5-8591-262a8abfd09e",
+      "name": "Responder Chat - Regular"
+    },
+    {
+      "parameters": {
+        "content": "Zona E - Control Semanal de Stock y Error Trigger\n",
+        "height": 752,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        784
+      ],
+      "id": "edc2de20-7ccc-4949-a717-c81f85e5a292",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        1552,
+        928
+      ],
+      "id": "46116f21-9fb0-4683-8c55-74570073cadb",
+      "name": "Schedule - Control Semanal Stock"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Postulantes_Ifruit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        928
+      ],
+      "id": "2a960a0d-f341-4e2a-a500-c33c41149588",
+      "name": "Sheets - Leer Stock Postulantes",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Evalua el inventario de postulantes activos frente a los umbrales minimos operativos de Ifruit\nconst rows = $input.all().map(i => i.json);\nconst umbrales = {\n  \"Manufactura Directa\": 10,\n  \"Control de Calidad\": 3,\n  \"Ingenieria de Testing\": 3,\n  \"Ingenieria de Metodos\": 3,\n  \"Programacion / IA\": 3,\n  \"Medicina\": 2,\n  \"Enfermeria\": 3,\n  \"Mantenimiento Industrial\": 3\n};\n\n// Conteo de postulantes en estado Activo por puesto\nconst conteo = {};\nfor (const r of rows) {\n  if (String(r.estado || \"\").toLowerCase() === \"activo\") {\n    conteo[r.puesto_compatible] = (conteo[r.puesto_compatible] || 0) + 1;\n  }\n}\n\n// Deteccion de deficit y asignacion del canal publicitario sugerido\nconst faltantes = [];\nfor (const [puesto, minimo] of Object.entries(umbrales)) {\n  const actual = conteo[puesto] || 0;\n  if (actual < minimo) {\n    const canal = (puesto.includes(\"Ingenieria\") || puesto.includes(\"IA\") || puesto.includes(\"Medicina\"))\n      ? \"LinkedIn Ads + Bolsas Universitarias\"\n      : \"Meta Ads (Instagram/Facebook) + TikTok Geolocalizado\";\n    faltantes.push({ puesto, actual, minimo, canal_sugerido: canal });\n  }\n}\n\nreturn [{\n  json: {\n    hay_escasez: faltantes.length > 0,\n    cantidad_puestos_criticos: faltantes.length,\n    resumen_html: faltantes\n      .map(f => `<li><b>${f.puesto}</b>: ${f.actual} activos (minimo ${f.minimo}) — Pauta sugerida: ${f.canal_sugerido}</li>`)\n      .join(\"\")\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        928
+      ],
+      "id": "ce8eea1d-5122-4266-a23c-4e49de911054",
+      "name": "Code - Evaluar Escasez y Pauta"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "eb177bcc-efe0-443f-809a-181e52e158a2",
+              "leftValue": "={{ $json.hay_escasez }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2320,
+        928
+      ],
+      "id": "0eecb0ae-a2c1-4acb-8565-c6307e39633f",
+      "name": "If - Hay Escasez de Stock"
+    },
+    {
+      "parameters": {
+        "sendTo": "rrhh@ifruit-ejemplo.com",
+        "subject": "Ifruit RRHH - Alerta de Escasez de Stock y Sugerencia de Pauta",
+        "message": "=<p>Se detectaron puestos por debajo del stock minimo operativo:</p><ul>{{ $json.resumen_html }}</ul>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        912
+      ],
+      "id": "6d0bb615-ae30-4765-9bc8-8454abf47283",
+      "name": "Gmail - Alerta Escasez y Pauta",
+      "webhookId": "edb50e00-21dd-49c5-8edd-c2ab07defc35",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        1232
+      ],
+      "id": "e8a880e9-94d3-4a36-83eb-6e6e70ecbfd9",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo",
+          "mode": "list",
+          "cachedResultName": "Ifruit_RRHH_BD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 186981718,
+          "mode": "list",
+          "cachedResultName": "Audit_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hnRJNaPc_hLu7EFp67V60NuHYb3yW81zrpeCv1aqDxo/edit#gid=186981718"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha_hora": "={{ $now }}",
+            "tipo_evento": "ERROR_WORKFLOW",
+            "accion": "={{ $json.execution.lastNodeExecuted }}",
+            "detalle": "={{ $json.execution.error.message }}",
+            "estado": "Fallo"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha_hora",
+              "displayName": "fecha_hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_evento",
+              "displayName": "tipo_evento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "accion",
+              "displayName": "accion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        1232
+      ],
+      "id": "019beb3f-1d3d-48ad-947f-5d35a5e63301",
+      "name": "Sheets - Registrar Error Tecnico",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xEg4NiQe5aoOTwhb",
+          "name": "Google Sheets Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rrhh@ifruit-ejemplo.com",
+        "subject": "Ifruit RRHH - Alerta de Error Tecnico en n8n",
+        "emailType": "text",
+        "message": "=Se produjo un error en el workflow 02_Ifruit_Agente_RRHH. Nodo afectado: {{ $('Error Trigger').item.json.execution.lastNodeExecuted }}. Detalle: {{ $('Error Trigger').item.json.execution.error.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1984,
+        1232
+      ],
+      "id": "a7bd2754-383b-4de3-b55e-764f8ce95b14",
+      "name": "Gmail - Alerta Error Tecnico",
+      "webhookId": "08545c90-6887-49ef-9f1d-1432857bb740",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRJiAn8xUFssIuZM",
+          "name": "Gmail Ifruit"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edbf21f9-14d1-4cd1-8cf9-fd18143314a4",
+              "name": "text",
+              "value": "Gracias por comunicarte con Ifruit RRHH. Tu consulta no corresponde a un proceso automatico de postulacion laboral, por lo que fue derivada a nuestro equipo humano de Recursos Humanos para su revision.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2416,
+        448
+      ],
+      "id": "038ecfc2-7ab9-4aca-9da7-0364daf8b2a1",
+      "name": "Responder Chat - HITL"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Ifruit": {
+      "main": [
+        [
+          {
+            "node": "If - Es Postulante Externo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Es Postulante Externo": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Enviar Link Formulario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normalizar y Pseudonimizar PII",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Trigger - Web Ifruit": {
+      "main": [
+        [
+          {
+            "node": "Normalizar y Pseudonimizar PII",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Trigger - Simulador WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Normalizar y Pseudonimizar PII",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar y Pseudonimizar PII": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Gestor Talento Ifruit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Gestor Talento Ifruit",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "rag_requisitos_puestos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - Gestor Talento Ifruit",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "rag_requisitos_puestos",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_postulantes_sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - Gestor Talento Ifruit",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent - Gestor Talento Ifruit",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Gestor Talento Ifruit": {
+      "main": [
+        [
+          {
+            "node": "If - Validar Confianza",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Validar Confianza": {
+      "main": [
+        [
+          {
+            "node": "Switch - Enrutar Accion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheets - Registrar Audit HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Registrar Audit HITL": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Alerta Revision Humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Enrutar Accion": {
+      "main": [
+        [
+          {
+            "node": "Sheets - Guardar Postulante",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Enviar Terna Sector",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheets - Alta en Nomina",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheets - Registrar Audit HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Guardar Postulante": {
+      "main": [
+        [
+          {
+            "node": "If - Es Perfil Escaso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Es Perfil Escaso": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Alerta Perfil Escaso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder Chat - Regular",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Alta en Nomina": {
+      "main": [
+        [
+          {
+            "node": "Sheets - Marcar Incorporado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Marcar Incorporado": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Confirmar Alta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Alerta Perfil Escaso": {
+      "main": [
+        [
+          {
+            "node": "Responder Chat - Escaso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule - Control Semanal Stock": {
+      "main": [
+        [
+          {
+            "node": "Sheets - Leer Stock Postulantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Leer Stock Postulantes": {
+      "main": [
+        [
+          {
+            "node": "Code - Evaluar Escasez y Pauta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Evaluar Escasez y Pauta": {
+      "main": [
+        [
+          {
+            "node": "If - Hay Escasez de Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Hay Escasez de Stock": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Alerta Escasez y Pauta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sheets - Registrar Error Tecnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets - Registrar Error Tecnico": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Alerta Error Tecnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Alerta Revision Humana": {
+      "main": [
+        [
+          {
+            "node": "Responder Chat - HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "RdG5w85V4rkb891v",
+    "timezone": "America/Argentina/Buenos_Aires",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "d1232848-e516-4464-9211-23dbefec2868",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "40794d712ab5ce29c9be0c3c37802914272e5444c3cb9f9132b22a6878d27fa0"
+  },
+  "nodeGroups": [],
+  "id": "RdG5w85V4rkb891v",
+  "tags": []
+}
